@@ -12,7 +12,7 @@ let todos = [
   { id: 3, task: 'Finish week4', completed: false },
 ];
 
-
+//added GET active only
 // GET Active – only incomplete todos
 app.get('/todos/active', (req, res) => {
   const activeTodos = todos.filter((t) => !t.completed);
@@ -20,14 +20,14 @@ app.get('/todos/active', (req, res) => {
 });
 
 
-// GET All – Read
+// GET All – Read   //edited to get a single read
 app.get('/todos/:id', (req, res) => {
   const todo = todos.find((t) => t.id === parseInt(req.params.id)); // Array.find()
   if (!todo) return res.status(404).json({ message: 'Todo not found' });
   res.status(200).json(todo); // Send array as JSON
 });
 
-// POST New – Create
+// POST New – Create  //added a validation field "task required"
 app.post('/todos', (req, res) => {
   const { task } = req.body; // extract task
   const newTodo = { id: todos.length + 1, ...req.body, task: task, completed: false }; // Auto-ID
